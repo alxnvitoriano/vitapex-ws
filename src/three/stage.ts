@@ -29,6 +29,7 @@ export function createStage(canvas: HTMLCanvasElement, opts: { coarse: boolean }
   let exit = 0 // 0..1 while the hero scrolls out after the pin releases
   let heroAssemble = 0 // driven by the hero's scrubbed timeline
   let reprise = 0 // 0..1 while the footer scrolls in: the constellation comes back
+  let footerScroll = 0 // viewports scrolled after the reprise settles: the mark travels with the footer
   let halfW = 4
   const pointer = { ndc: new THREE.Vector2(), smooth: new THREE.Vector2(), active: false }
   const raycaster = new THREE.Raycaster()
@@ -86,16 +87,16 @@ export function createStage(canvas: HTMLCanvasElement, opts: { coarse: boolean }
     const a = model.getAssemble()
     const settled = smoother(a)
     pointer.smooth.lerp(pointer.ndc, 0.05)
-    // after the pin releases the camera climbs one viewport, so the z=0 mark scrolls exactly with
-    // the page while deeper dust drifts slower (free parallax)
-    const lift = exit * (1 - r) * 2 * halfH
-    camera.position.set(pointer.smooth.x * baseZ * 0.03, pointer.smooth.y * baseZ * 0.02 + lift, baseZ * (1.08 - 0.08 * settled))
-    camera.lookAt(0, lift, 0)
+    // scrolling down = camera sinking, so the z=0 mark moves up exactly with the page while deeper
+    // dust drifts slower (free parallax). One viewport of scroll = 2*halfH world units at z=0.
+    const sink = (exit * (1 - r) + footerScroll) * 2 * halfH
+    camera.position.set(pointer.smooth.x * baseZ * 0.03, pointer.smooth.y * baseZ * 0.02 - sink, baseZ * (1.08 - 0.08 * settled))
+    camera.lookAt(0, -sink, 0)
     // the assembled mark rises to the upper third, leaving room for the wordmark
     // hero: mark rises to the upper third. footer: it settles smaller and dimmer, upper right
     // on wide screens (beside the headline), centred above it on narrow ones
     const wide = halfW / halfH > 1.1
-    const footer = wide ? { x: halfW * 0.44, y: halfH * 0.36, s: 0.66, i: 0.85 } : { x: 0, y: halfH * 0.6, s: 0.8, i: 0.6 }
+    const footer = wide ? { x: halfW * 0.44, y: halfH * 0.36, s: 0.66, i: 0.85 } : { x: 0, y: halfH * 0.5, s: 0.92, i: 0.9 }
     model.mark.position.set(footer.x * r, halfH * 0.32 * settled * (1 - r) + footer.y * r, 0)
     model.mark.scale.setScalar(1 + (footer.s - 1) * r)
     model.setIntensity(1 + (footer.i - 1) * r)
@@ -129,6 +130,7 @@ export function createStage(canvas: HTMLCanvasElement, opts: { coarse: boolean }
     setExit: (e: number) => { exit = e },
     setHeroAssemble: (a: number) => { heroAssemble = a },
     setReprise: (v: number) => { reprise = v },
+    setFooterScroll: (v: number) => { footerScroll = v },
   }
 }
 

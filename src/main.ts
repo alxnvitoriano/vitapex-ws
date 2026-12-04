@@ -5,6 +5,7 @@ import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import { SplitText } from 'gsap/SplitText'
 import { createStage } from './three/stage'
 import { initHero } from './hero'
+import { initFooter } from './footer'
 import { customCursor, magnetic, startClock, wireWhatsapp } from './ui'
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText)
@@ -31,6 +32,7 @@ if (!reduced) {
 // Fonts drive line breaks and SplitText, so wait for them, but never longer than 2.5 s.
 Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]).then(() => {
   initHero(stage, reduced)
+  initFooter(stage, reduced)
   magnetic()
   customCursor()
   document.documentElement.classList.remove('is-loading')

@@ -10,10 +10,10 @@ export function wireWhatsapp() {
 }
 
 export function startClock() {
-  const el = document.querySelector<HTMLTimeElement>('[data-clock]')
-  if (!el) return
+  const els = document.querySelectorAll<HTMLTimeElement>('[data-clock]')
+  if (!els.length) return
   const fmt = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: TIMEZONE })
-  const tick = () => { el.textContent = fmt.format(new Date()) }
+  const tick = () => { const t = fmt.format(new Date()); els.forEach((el) => { el.textContent = t }) }
   tick()
   setInterval(tick, 15_000)
 }

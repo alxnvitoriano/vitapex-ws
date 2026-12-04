@@ -129,6 +129,95 @@ a { color: inherit; text-decoration: none; }
 
 .next-placeholder { position: relative; height: 100vh; display: grid; place-items: center; color: var(--muted); background: linear-gradient(transparent, var(--bg) 35%); }
 
+/* ---------- footer: "o último ponto" ------------------------------------------ */
+.anchor { position: absolute; }
+.footer {
+  position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden;
+  display: flex; flex-direction: column; padding: 20vh var(--pad) 0;
+}
+.footer::before { /* melts the opaque section above into the live sky */
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 30vh; pointer-events: none;
+  background: linear-gradient(var(--bg), transparent);
+}
+.footer-top { position: relative; max-width: 62vw; }
+.footer-label { color: var(--lav-2); margin-bottom: 28px; }
+.footer-title {
+  font-family: var(--f-display); font-weight: 500; font-size: clamp(48px, 8.4vw, 168px);
+  line-height: 0.92; letter-spacing: -0.045em;
+}
+.footer-title em {
+  font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em;
+  background: linear-gradient(100deg, #f3e8ff 10%, #b67cff 70%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.06em;
+}
+.footer-lead { margin-top: 30px; max-width: 440px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.footer-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.btn-xl { padding: 22px 34px; font-size: 16px; }
+
+.footer-grid {
+  position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px;
+  margin-top: auto; padding: 72px 0 44px; border-bottom: 1px solid var(--line);
+}
+.footer-grid::before { /* a filament instead of a plain rule */
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196, 181, 253, 0.45) 20%, rgba(168, 85, 247, 0.8) 50%, rgba(196, 181, 253, 0.45) 80%, transparent);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.55);
+}
+.footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; }
+.footer-col-title { color: var(--violet-hot); margin-bottom: 8px; }
+.flink, .ftext { position: relative; font-size: 15px; color: var(--ink); max-width: 100%; overflow-wrap: anywhere; }
+.ftext { color: var(--muted); }
+.mono-num { font-variant-numeric: tabular-nums; }
+/* hover: a light filament draws under the link and a small star lands at its end */
+.flink::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.3), #e9d5ff); box-shadow: 0 0 8px rgba(168, 85, 247, 0.9);
+  transition: transform 0.5s var(--ease-out);
+}
+.flink::before {
+  content: ''; position: absolute; right: -10px; bottom: -7px; width: 9px; height: 9px; background: #f3e8ff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 4px #a855f7); transform: scale(0) rotate(-45deg); transition: transform 0.4s var(--ease-out) 0.15s;
+}
+.flink:hover::after, .flink:focus-visible::after { transform: scaleX(1); }
+.flink:hover::before, .flink:focus-visible::before { transform: scale(1) rotate(0deg); }
+
+.footer-bar { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 22px 0; color: var(--muted); }
+.totop { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--ink); background: none; border: 0; display: inline-flex; gap: 8px; }
+.totop span { display: inline-block; transition: transform 0.4s var(--ease-out); }
+.totop:hover span { transform: translateY(-4px); }
+
+/* giant wordmark cut by the page edge: an outline, lit by a light that follows the cursor */
+.footer-mark { position: relative; margin: 0 calc(var(--pad) * -1); height: 0.74em; font-size: 24vw; overflow: hidden; --mx: 50%; --my: 120%; }
+.fm-layer {
+  position: absolute; left: 0; right: 0; top: 0; text-align: center; white-space: nowrap;
+  font-family: var(--f-display); font-weight: 600; font-size: 1em; line-height: 0.86; letter-spacing: -0.055em;
+}
+.fm-outline { color: transparent; -webkit-text-stroke: 1px rgba(196, 181, 253, 0.32); }
+.fm-fill {
+  -webkit-mask-image: radial-gradient(circle 18vw at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
+  mask-image: radial-gradient(circle 18vw at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
+}
+.fm-fill .char, .fm-fill:not(:has(.char)) {
+  background: linear-gradient(180deg, #faf5ff 10%, #b98cff 55%, #6d28d9 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (pointer: coarse) {
+  .fm-fill { -webkit-mask-image: linear-gradient(transparent 10%, rgba(0, 0, 0, 0.55)); mask-image: linear-gradient(transparent 10%, rgba(0, 0, 0, 0.55)); }
+}
+
+@media (max-width: 960px) {
+  .footer { padding-top: 34vh; }
+  .footer-top { max-width: none; }
+  .footer-title { font-size: clamp(44px, 12vw, 96px); }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; padding-top: 56px; margin-top: 72px; }
+}
+@media (max-width: 520px) {
+  .footer-ctas { flex-direction: column; align-items: stretch; }
+  .footer-ctas .btn { justify-content: center; }
+  .footer-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
 /* ---------- cursor ------------------------------------------------------------ */
 .cursor { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
 .cursor.is-visible { opacity: 1; }
