@@ -1,0 +1,14 @@
+{
+  "admitted": true,
+  "reasons": [],
+  "provenance": {
+    "viewpoint": "front",
+    "sourcePath": "C:\\Nova pasta\\vitapex\\reference\\vitapex-hero-ref.jpg",
+    "width": 1376,
+    "height": 768,
+    "foregroundCoverage": 0.7856,
+    "largestComponentFraction": 0.9908,
+    "pHash": 16909585769661835904,
+    "duplicateOfHash": null
+  }
+}

@@ -1,0 +1,5 @@
+[{"id":"graph-topology","score":0.92,"notes":"22 nodes / 27 edges match; nested chevrons converge on single apex"},
+ {"id":"inner-triangle","score":0.9,"notes":"inverted triangle + centroid + drop line present"},
+ {"id":"wing-asymmetry","score":0.86,"notes":"right wing higher/longer as in reference"},
+ {"id":"sparkle-tiers","score":0.6,"notes":"FAIL: hero/medium nodes read as round glows, reference shows crisp 4-point sparkles"},
+ {"id":"violet-glow","score":0.8,"notes":"lavender core / violet halo on near-black; dust too dense"}]

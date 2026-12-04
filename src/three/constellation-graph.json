@@ -1,0 +1,357 @@
+{
+  "nodes": [
+    {
+      "id": "apex",
+      "pos": [
+        0,
+        -1.23,
+        0.12
+      ],
+      "tier": "H",
+      "group": "v-core"
+    },
+    {
+      "id": "vL",
+      "pos": [
+        -1.38,
+        1.1,
+        0.12
+      ],
+      "tier": "H",
+      "group": "v-core"
+    },
+    {
+      "id": "vR2",
+      "pos": [
+        0.72,
+        0.8,
+        0.12
+      ],
+      "tier": "H",
+      "group": "v-core"
+    },
+    {
+      "id": "vRtop",
+      "pos": [
+        1.37,
+        1.11,
+        0
+      ],
+      "tier": "d",
+      "group": "v-core"
+    },
+    {
+      "id": "inL",
+      "pos": [
+        -0.75,
+        0.82,
+        0
+      ],
+      "tier": "d",
+      "group": "v-core"
+    },
+    {
+      "id": "inBot",
+      "pos": [
+        0,
+        -0.48,
+        0
+      ],
+      "tier": "d",
+      "group": "v-core"
+    },
+    {
+      "id": "armL",
+      "pos": [
+        -0.67,
+        -0.08,
+        0
+      ],
+      "tier": "d",
+      "group": "v-core"
+    },
+    {
+      "id": "armR",
+      "pos": [
+        0.82,
+        0.14,
+        0
+      ],
+      "tier": "d",
+      "group": "v-core"
+    },
+    {
+      "id": "inR",
+      "pos": [
+        0.98,
+        0.43,
+        0
+      ],
+      "tier": "d",
+      "group": "v-core"
+    },
+    {
+      "id": "triTL",
+      "pos": [
+        -0.47,
+        1.11,
+        0.18
+      ],
+      "tier": "d",
+      "group": "inner-triangle"
+    },
+    {
+      "id": "triTR",
+      "pos": [
+        0.46,
+        1.11,
+        0.18
+      ],
+      "tier": "d",
+      "group": "inner-triangle"
+    },
+    {
+      "id": "triC",
+      "pos": [
+        0,
+        0.84,
+        0.18
+      ],
+      "tier": "d",
+      "group": "inner-triangle"
+    },
+    {
+      "id": "triB",
+      "pos": [
+        0,
+        0.3,
+        0.18
+      ],
+      "tier": "d",
+      "group": "inner-triangle"
+    },
+    {
+      "id": "wL1",
+      "pos": [
+        -2.18,
+        0.25,
+        -0.3
+      ],
+      "tier": "M",
+      "group": "wing-left"
+    },
+    {
+      "id": "wL2",
+      "pos": [
+        -3.23,
+        -1.08,
+        -0.3
+      ],
+      "tier": "M",
+      "group": "wing-left"
+    },
+    {
+      "id": "wL3",
+      "pos": [
+        -3.64,
+        0.54,
+        -0.3
+      ],
+      "tier": "d",
+      "group": "wing-left"
+    },
+    {
+      "id": "wL4",
+      "pos": [
+        -1.52,
+        -0.71,
+        -0.3
+      ],
+      "tier": "d",
+      "group": "wing-left"
+    },
+    {
+      "id": "wR1",
+      "pos": [
+        2.45,
+        1.23,
+        -0.3
+      ],
+      "tier": "M",
+      "group": "wing-right"
+    },
+    {
+      "id": "wR2",
+      "pos": [
+        1.83,
+        0.4,
+        -0.3
+      ],
+      "tier": "d",
+      "group": "wing-right"
+    },
+    {
+      "id": "wR3",
+      "pos": [
+        1.89,
+        -0.66,
+        -0.3
+      ],
+      "tier": "M",
+      "group": "wing-right"
+    },
+    {
+      "id": "wR4",
+      "pos": [
+        2.58,
+        -0.02,
+        -0.3
+      ],
+      "tier": "M",
+      "group": "wing-right"
+    },
+    {
+      "id": "wR5",
+      "pos": [
+        3.77,
+        -0.34,
+        -0.3
+      ],
+      "tier": "d",
+      "group": "wing-right"
+    }
+  ],
+  "edges": [
+    [
+      "wL3",
+      "wL1"
+    ],
+    [
+      "wL1",
+      "wL2"
+    ],
+    [
+      "wL1",
+      "wL4"
+    ],
+    [
+      "wL4",
+      "armL"
+    ],
+    [
+      "vL",
+      "inL"
+    ],
+    [
+      "inL",
+      "armL"
+    ],
+    [
+      "inL",
+      "inBot"
+    ],
+    [
+      "vL",
+      "armL"
+    ],
+    [
+      "armL",
+      "apex"
+    ],
+    [
+      "inBot",
+      "vR2"
+    ],
+    [
+      "vR2",
+      "vRtop"
+    ],
+    [
+      "vRtop",
+      "armR"
+    ],
+    [
+      "armR",
+      "apex"
+    ],
+    [
+      "vR2",
+      "apex"
+    ],
+    [
+      "triTL",
+      "triTR"
+    ],
+    [
+      "triTR",
+      "triB"
+    ],
+    [
+      "triB",
+      "triTL"
+    ],
+    [
+      "triC",
+      "triTL"
+    ],
+    [
+      "triC",
+      "triTR"
+    ],
+    [
+      "triC",
+      "triB"
+    ],
+    [
+      "triTR",
+      "vR2"
+    ],
+    [
+      "inR",
+      "wR2"
+    ],
+    [
+      "wR2",
+      "wR1"
+    ],
+    [
+      "armR",
+      "wR3"
+    ],
+    [
+      "wR3",
+      "wR4"
+    ],
+    [
+      "wR4",
+      "wR5"
+    ],
+    [
+      "vR2",
+      "inR"
+    ]
+  ],
+  "tierRadius": {
+    "H": 0.16,
+    "M": 0.09,
+    "d": 0.035
+  },
+  "dust": {
+    "count": 48,
+    "seed": 20261204,
+    "bounds": [
+      [
+        -6,
+        6
+      ],
+      [
+        -3.2,
+        3.2
+      ],
+      [
+        -3,
+        -0.6
+      ]
+    ]
+  }
+}

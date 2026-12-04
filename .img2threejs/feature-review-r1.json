@@ -1,0 +1,5 @@
+[{"id":"graph-topology","score":0.92,"notes":"unchanged, matches"},
+ {"id":"inner-triangle","score":0.9,"notes":"unchanged, matches"},
+ {"id":"wing-asymmetry","score":0.86,"notes":"unchanged, matches"},
+ {"id":"sparkle-tiers","score":0.8,"notes":"tapered 4-ray flare on H nodes; M flare raised 0.65->0.9"},
+ {"id":"violet-glow","score":0.84,"notes":"dust count 560->380, brightness lowered; bloom threshold 0.04"}]
