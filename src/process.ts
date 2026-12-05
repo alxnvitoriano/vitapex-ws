@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import { Observer } from 'gsap/Observer'
 import { headReveal } from './portfolio'
+import { travel } from './ui'
 
 gsap.registerPlugin(Observer)
 
@@ -189,6 +190,7 @@ export function initProcess(reduced: boolean) {
     const journey = { t: 0 }
     let step = 0
     let lockUntil = 0
+    let steppedAt = 0
     const locked = () => performance.now() < lockUntil
 
     // one wheel/touch gesture = one step, so a fast scroll can't skip what each step says
@@ -209,7 +211,7 @@ export function initProcess(reduced: boolean) {
       onLeaveBack: () => obs.disable(),
       // keyboard and scrollbar still scroll freely: map the position to the nearest step
       onUpdate: (self) => {
-        if (locked() || !self.isActive) return
+        if (locked() || !self.isActive || travel.active) return
         const n = Math.round(self.progress * LAST)
         if (n !== step) goTo(n, false)
       },
@@ -223,6 +225,7 @@ export function initProcess(reduced: boolean) {
       const span = Math.abs(to - journey.t)
       const duration = Math.min(1.6, 0.35 + 0.4 * span)
       step = n
+      steppedAt = performance.now()
       show(n)
       gsap.to(bar, { scaleX: n / LAST, duration: 0.6, ease: 'power3.out', overwrite: true })
       // per-segment easing lives in render(), so a linear t still slows down at every star
@@ -231,8 +234,9 @@ export function initProcess(reduced: boolean) {
       if (scroll && st) setY(stepY(st, n))
     }
 
-    function move(dir: number) {
-      if (locked()) return
+    // `key`: keyboard presses carry no momentum, so they only need a short debounce, not the wheel lock
+    function move(dir: number, key = false) {
+      if (key ? performance.now() - steppedAt < 280 : locked()) return
       const n = step + dir
       if (n < 0 || n > LAST) {
         // past either end: hand the scroll back to the page, gliding half a screen so the same gesture carries on
@@ -248,10 +252,14 @@ export function initProcess(reduced: boolean) {
     }
 
     function enter(i: number) {
-      obs.enable()
-      goTo(i)
-      // swallow the tail of the gesture that brought the visitor in (trackpad momentum lasts ~1s)
-      lockUntil = Math.max(lockUntil, performance.now() + 1300)
+      // a jump straight over the section (menu link, back to top) enters and leaves in one go: don't capture it
+      requestAnimationFrame(() => {
+        if (!st?.isActive || travel.active) return
+        obs.enable()
+        goTo(i)
+        // swallow the tail of the gesture that brought the visitor in (trackpad momentum lasts ~1s)
+        lockUntil = Math.max(lockUntil, performance.now() + 1300)
+      })
     }
 
     // keyboard paging inside the section also moves exactly one step
@@ -260,7 +268,8 @@ export function initProcess(reduced: boolean) {
       const dir = KEYS[e.key]
       if (!dir || !obs.isEnabled || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
       e.preventDefault()
-      move(e.key === ' ' && e.shiftKey ? -1 : dir)
+      if (e.repeat) return
+      move(e.key === ' ' && e.shiftKey ? -1 : dir, true)
     }
     window.addEventListener('keydown', onKey)
 

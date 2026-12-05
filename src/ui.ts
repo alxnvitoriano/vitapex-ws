@@ -1,4 +1,5 @@
 import gsap from 'gsap'
+import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import { TIMEZONE, whatsappHref } from './config'
 
 export function wireWhatsapp() {
@@ -56,4 +57,57 @@ export function customCursor() {
     const hover = (e.target as Element).closest('a, button, [data-cursor]')
     root.classList.toggle('is-hover', !!hover)
   })
+}
+
+/**
+ * ScrollSmoother wraps the page in a fixed, overflow-hidden wrapper. The browser's own anchor jumps
+ * and focus scrolling would scroll that wrapper instead of the page, desyncing every ScrollTrigger.
+ * In-page links glide through the smoother, and any stray wrapper scroll is folded back into it.
+ */
+/** True while a menu link glides the page: pinned sections let it pass instead of capturing the scroll. */
+export const travel = { active: false }
+
+export function glideTo(target: HTMLElement | null) {
+  const smoother = ScrollSmoother.get()
+  if (!smoother) {
+    if (target) target.scrollIntoView({ behavior: 'smooth' })
+    else window.scrollTo({ top: 0, behavior: 'smooth' })
+    return
+  }
+  const y = target ? smoother.offset(target, 'top top') : 0
+  const dist = Math.abs(y - smoother.scrollTop())
+  travel.active = true
+  gsap.to(smoother, {
+    scrollTop: y, duration: gsap.utils.clamp(0.9, 2.2, 0.6 + dist / 9000), ease: 'power3.inOut', overwrite: true,
+    onComplete: () => { travel.active = false },
+    onInterrupt: () => { travel.active = false },
+  })
+}
+
+export function smoothAnchors() {
+  const glide = glideTo
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
+    if (!a) return
+    const id = a.getAttribute('href')!.slice(1)
+    const target = id && id !== 'top' ? document.getElementById(id) : null
+    if (id && id !== 'top' && !target) return
+    e.preventDefault()
+    glide(target)
+  })
+
+  const wrap = document.querySelector<HTMLElement>('#smooth-wrapper')
+  wrap?.addEventListener('scroll', () => {
+    const d = wrap.scrollTop
+    const smoother = ScrollSmoother.get()
+    if (!d || !smoother) return
+    wrap.scrollTop = 0
+    smoother.scrollTop(smoother.scrollTop() + d)
+  })
+
+  // a shared link like /#contato: the page restarts at the top (hero), then glides to the section
+  const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null
+  if (wrap) wrap.scrollTop = 0
+  history.replaceState(null, '', location.pathname + location.search)
+  if (target) setTimeout(() => glide(target), 400)
 }

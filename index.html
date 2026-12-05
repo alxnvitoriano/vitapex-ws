@@ -642,9 +642,99 @@
             </div>
           </section>
 
-          <section class="next-placeholder">
-            <p class="mono">(05) Contato — próxima etapa</p>
-            <span id="contato" class="anchor"></span>
+          <section class="contact" id="contato" aria-labelledby="contact-title">
+            <header class="work-head contact-head">
+              <p class="mono work-label" data-reveal>(05) — Contato</p>
+              <h2 class="work-title" id="contact-title">
+                <span class="line"><span class="line-inner">Sua ideia,</span></span>
+                <span class="line"><span class="line-inner">em uma <em>frase.</em></span></span>
+              </h2>
+              <div class="work-intro" data-reveal>
+                <p>Complete as lacunas. Ao enviar, o WhatsApp abre com o seu briefing já organizado: é só tocar em enviar e a conversa começa por lá.</p>
+                <p class="mono work-count"><b>06</b> lacunas · <b>01</b> toque</p>
+              </div>
+            </header>
+
+            <!-- the briefing is one editorial sentence; every blank is a field -->
+            <form class="brief" novalidate autocomplete="on">
+              <div class="brief-main">
+                <div class="brief-text">
+                  Olá, VITApex! Meu nome é
+                  <label class="blank" data-field="nome" data-required>
+                    <span class="blank-mirror" aria-hidden="true"></span>
+                    <input name="nome" type="text" placeholder="seu nome" autocomplete="name" aria-label="Seu nome" maxlength="60" required />
+                  </label>
+                  e falo pela
+                  <label class="blank" data-field="empresa">
+                    <span class="blank-mirror" aria-hidden="true"></span>
+                    <input name="empresa" type="text" placeholder="empresa ou projeto" autocomplete="organization" aria-label="Empresa ou projeto (opcional)" maxlength="60" />
+                  </label>.
+                  Preciso de
+                  <span class="blank blank-pick" data-field="tipo" data-required>
+                    <button type="button" class="pick" aria-haspopup="listbox" aria-expanded="false" aria-label="Tipo de projeto" data-placeholder="escolher">escolher</button>
+                    <ul class="pick-list" role="listbox" aria-label="Tipo de projeto" tabindex="-1">
+                      <li role="option" data-value="um site">um site</li>
+                      <li role="option" data-value="uma loja online">uma loja online</li>
+                      <li role="option" data-value="um sistema">um sistema</li>
+                      <li role="option" data-value="um aplicativo">um aplicativo</li>
+                      <li role="option" data-value="uma automação">uma automação</li>
+                      <li role="option" data-value="uma consultoria">uma consultoria</li>
+                      <li role="option" data-value="ajuda para decidir">ajuda para decidir</li>
+                    </ul>
+                  </span>
+                  para
+                  <label class="blank" data-field="objetivo" data-required>
+                    <span class="blank-mirror" aria-hidden="true"></span>
+                    <input name="objetivo" type="text" placeholder="o que você quer resolver" aria-label="O que você quer resolver" maxlength="120" required />
+                  </label>.
+                  Quero começar
+                  <span class="blank blank-pick" data-field="prazo">
+                    <button type="button" class="pick" aria-haspopup="listbox" aria-expanded="false" aria-label="Quando quer começar (opcional)" data-placeholder="quando?">quando?</button>
+                    <ul class="pick-list" role="listbox" aria-label="Quando quer começar" tabindex="-1">
+                      <li role="option" data-value="o quanto antes">o quanto antes</li>
+                      <li role="option" data-value="nos próximos 1 a 3 meses">nos próximos 1 a 3 meses</li>
+                      <li role="option" data-value="sem pressa">sem pressa</li>
+                    </ul>
+                  </span>.
+                  Podem me responder em
+                  <label class="blank" data-field="contato">
+                    <span class="blank-mirror" aria-hidden="true"></span>
+                    <input name="contato" type="text" placeholder="WhatsApp ou e-mail" autocomplete="email" aria-label="Seu WhatsApp ou e-mail (opcional)" maxlength="80" />
+                  </label>.
+                </div>
+
+                <label class="brief-more">
+                  <span class="mono">Quer contar mais? <i>(opcional)</i></span>
+                  <textarea name="sobre" rows="1" maxlength="1200" placeholder="Conte um pouco sobre a ideia, referências que você gosta, o que já existe hoje…"></textarea>
+                </label>
+              </div>
+
+              <aside class="brief-side">
+                <div class="brief-card">
+                  <div class="brief-card-head mono">
+                    <span>Prévia da mensagem</span>
+                    <span class="brief-progress" aria-hidden="true"><b class="brief-count">00</b>/06 <span class="brief-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+                  </div>
+                  <div class="bubble" aria-live="polite">
+                    <p class="bubble-text"></p>
+                    <span class="bubble-meta mono" aria-hidden="true"><time data-clock>--:--</time> <svg viewBox="0 0 18 11"><path d="m1 6 3.5 3.5L11 2M7 9.5 8 10.5 16.5 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </div>
+                  <p class="brief-error" role="alert"></p>
+                  <button class="btn btn-primary btn-xl brief-send" type="submit">
+                    <span class="btn-label">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+                      Enviar pelo WhatsApp
+                    </span>
+                  </button>
+                  <p class="brief-done" hidden>Abrimos o WhatsApp com o seu briefing. Não abriu? <a class="brief-retry" target="_blank" rel="noopener">Toque aqui</a>.</p>
+                </div>
+                <div class="brief-alt">
+                  <p class="mono">Prefere outro caminho?</p>
+                  <a class="flink" data-contact="email"></a>
+                  <a class="flink" data-contact="instagram"></a>
+                </div>
+              </aside>
+            </form>
           </section>
         </main>
 

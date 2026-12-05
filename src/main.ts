@@ -9,7 +9,8 @@ import { initFooter } from './footer'
 import { initPortfolio } from './portfolio'
 import { initServices } from './services'
 import { initProcess } from './process'
-import { customCursor, magnetic, startClock, wireWhatsapp } from './ui'
+import { initContact } from './contact'
+import { customCursor, magnetic, smoothAnchors, startClock, wireWhatsapp } from './ui'
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText)
 
@@ -38,9 +39,11 @@ Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]).th
   initPortfolio(reduced)
   initServices(reduced)
   initProcess(reduced)
+  initContact(reduced)
   initFooter(stage, reduced)
   magnetic()
   customCursor()
   document.documentElement.classList.remove('is-loading')
   ScrollTrigger.refresh()
+  smoothAnchors()
 })

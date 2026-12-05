@@ -1,8 +1,8 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import { SplitText } from 'gsap/SplitText'
 import { CONTACT_LINKS } from './config'
+import { glideTo } from './ui'
 import type { Stage } from './three/stage'
 
 function fillContacts() {
@@ -19,11 +19,7 @@ function fillContacts() {
 }
 
 function backToTop() {
-  document.querySelector('[data-totop]')?.addEventListener('click', () => {
-    const smoother = ScrollSmoother.get()
-    if (smoother) smoother.scrollTo(0, true)
-    else window.scrollTo({ top: 0, behavior: 'smooth' })
-  })
+  document.querySelector('[data-totop]')?.addEventListener('click', () => glideTo(null))
 }
 
 /** Size the giant wordmark so it spans the full width, edge to edge. */
