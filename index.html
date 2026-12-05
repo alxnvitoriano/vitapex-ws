@@ -95,10 +95,454 @@
             </div>
           </section>
 
-          <!-- Middle sections (portfólio, serviços, processo, contato/briefing) come in the next steps. -->
-          <section class="next-placeholder" id="portfolio" data-after-hero>
-            <p class="mono">(02–05) Portfólio · Serviços · Processo · Contato — próximas etapas</p>
-            <span id="servicos" class="anchor"></span><span id="processo" class="anchor"></span><span id="contato" class="anchor"></span>
+          <section class="work" id="portfolio" data-after-hero aria-labelledby="work-title">
+            <header class="work-head">
+              <p class="mono work-label" data-reveal>(02) — Trabalhos</p>
+              <h2 class="work-title" id="work-title">
+                <span class="line"><span class="line-inner">Projetos que</span></span>
+                <span class="line"><span class="line-inner"><em>resolvem.</em></span></span>
+              </h2>
+              <div class="work-intro" data-reveal>
+                <p>Do CRM que gerencia mais de 20 mil usuários ao delivery com rastreio do pedido em tempo real: alguns dos sistemas que desenhamos e desenvolvemos.</p>
+                <p class="mono work-count"><b>03</b> casos em destaque · <b>04</b> outros projetos</p>
+              </div>
+            </header>
+
+            <div class="cases">
+              <!-- 01 · Gestão Cota (CRM) — screen recreated with fictitious data to protect the client -->
+              <article class="case" style="--accent: #3b82f6; --accent-2: #1d4ed8" aria-labelledby="case-1">
+                <div class="case-info">
+                  <p class="case-index" aria-hidden="true">01</p>
+                  <p class="mono case-cat">CRM · Sistema web <span class="pill pill-live">No ar</span></p>
+                  <h3 class="case-title" id="case-1">Gestão Cota</h3>
+                  <p class="case-metric"><b data-count="20000">20.000</b><span>+ usuários<br />gerenciados</span></p>
+                  <dl class="case-text">
+                    <dt class="mono">Desafio</dt>
+                    <dd>Uma operação de venda de cotas precisava acompanhar captadores, vendedores, leads e negociações sem planilhas espalhadas.</dd>
+                    <dt class="mono">Solução</dt>
+                    <dd>Um CRM com painel de desempenho por período, funil de leads, gestão de equipes e times e cadastro de várias empresas.</dd>
+                  </dl>
+                  <a class="btn btn-ghost case-link" href="https://www.gestaocota.com.br/" target="_blank" rel="noopener" data-magnetic>
+                    <span class="btn-label">gestaocota.com.br <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></span>
+                  </a>
+                </div>
+                <figure class="case-stage">
+                  <div class="device device-browser" data-parallax="0.6">
+                    <div class="browser-bar"><i></i><i></i><i></i><span>gestaocota.com.br/dashboard</span></div>
+                    <div class="crm" aria-hidden="true">
+                      <aside class="crm-side">
+                        <p>Menu Principal</p>
+                        <ul><li class="on">Dashboard</li><li>Equipe</li><li>Captadores</li><li>Vendedores</li><li>Leads</li><li>Negociação</li><li>Times</li></ul>
+                        <div class="crm-user"><b>Empresa Demo</b><span>demo@exemplo.com</span></div>
+                      </aside>
+                      <div class="crm-main">
+                        <div class="crm-top"><div><h4>Dashboard</h4><p>Resumo de performance e atividades.</p></div><span class="crm-btn">Criar Empresa</span></div>
+                        <div class="crm-filter"><b>Filtro de Datas</b><div><span>01/01/2026</span><span>31/03/2026</span></div></div>
+                        <div class="crm-grid">
+                          <div><p>Cotas vendidas</p><b>1.284</b><u>Ver detalhes</u></div>
+                          <div><p>Contratos</p><b>1.402</b><u>Ver detalhes</u></div>
+                          <div><p>Crédito vendido</p><b>R$ 38.420.910</b><u>Ver detalhes</u></div>
+                          <div><p>Não fecharam</p><b>2.115</b></div>
+                          <div><p>Conversão de leads</p><b>4%</b></div>
+                          <div><p>Leads recebidos</p><b>24.310</b></div>
+                          <div><p>Em negociação</p><b>3.876</b></div>
+                          <div><p>Leads (Ligou)</p><b>9.542</b></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <figcaption class="mono case-note">Tela recriada com dados fictícios para preservar o cliente.</figcaption>
+                </figure>
+              </article>
+
+              <!-- 02 · MucuriFood (delivery) — real screenshots from the project in development -->
+              <article class="case" style="--accent: #f97316; --accent-2: #166534" aria-labelledby="case-2">
+                <div class="case-info">
+                  <p class="case-index" aria-hidden="true">02</p>
+                  <p class="mono case-cat">Delivery · App web <span class="pill pill-dev">Em desenvolvimento</span></p>
+                  <h3 class="case-title" id="case-2">MucuriFood</h3>
+                  <p class="case-metric case-metric-text"><b>Ao vivo</b><span>rastreio do pedido<br />no mapa</span></p>
+                  <dl class="case-text">
+                    <dt class="mono">Desafio</dt>
+                    <dd>Pedir comida sem ansiedade: o cliente precisa saber onde está o pedido, do preparo até a porta.</dd>
+                    <dt class="mono">Solução</dt>
+                    <dd>Catálogo, carrinho e checkout com rastreamento em mapa e linha do tempo: confirmado, entregador a caminho, entregue.</dd>
+                  </dl>
+                  <ul class="tags mono case-stack" aria-label="Tecnologias"><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Leaflet</li></ul>
+                </div>
+                <figure class="case-stage">
+                  <div class="device device-browser" data-parallax="0.5">
+                    <div class="browser-bar"><i></i><i></i><i></i><span>MucuriFood — rastreamento do pedido</span></div>
+                    <img src="/portfolio/delivery-tracking.png" width="1440" height="900" loading="lazy" alt="Tela de rastreamento do MucuriFood: mapa com a localização da entrega, endereço, itens do pedido e linha do tempo do status." />
+                  </div>
+                  <div class="device device-phone" data-parallax="1.3">
+                    <img src="/portfolio/delivery-tracking-m.png" width="780" height="1688" loading="lazy" alt="Rastreamento do pedido do MucuriFood no celular." />
+                  </div>
+                </figure>
+              </article>
+
+              <!-- 03 · Self-service kiosk — interface study, recreated with a neutral fictitious brand -->
+              <article class="case" style="--accent: #f5b400; --accent-2: #b45309" aria-labelledby="case-3">
+                <div class="case-info">
+                  <p class="case-index" aria-hidden="true">03</p>
+                  <p class="mono case-cat">Autoatendimento · Totem e mobile <span class="pill pill-study">Estudo de interface</span></p>
+                  <h3 class="case-title" id="case-3">Totem de pedidos</h3>
+                  <p class="case-metric case-metric-text"><b>4 toques</b><span>do “oi” ao<br />pedido feito</span></p>
+                  <dl class="case-text">
+                    <dt class="mono">Desafio</dt>
+                    <dd>Fila no balcão é venda perdida. Um fast-food precisa que o cliente faça o pedido sozinho, rápido e sem dúvida.</dd>
+                    <dt class="mono">Solução</dt>
+                    <dd>Fluxo enxuto: comer no local ou levar, cardápio por categorias, produto e carrinho, pensado para totem e celular.</dd>
+                  </dl>
+                  <ul class="tags mono case-stack" aria-label="Tecnologias"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li></ul>
+                </div>
+                <figure class="case-stage case-stage-kiosk">
+                  <div class="device device-phone phone-back" data-parallax="0.7">
+                    <div class="kiosk kiosk-welcome" aria-hidden="true">
+                      <div class="kiosk-logo">S&amp;C</div>
+                      <b>Smash &amp; Co.</b>
+                      <h4>Seja bem-vindo!</h4>
+                      <p>Escolha como prefere aproveitar sua refeição.</p>
+                      <div class="kiosk-choice"><span><i>🍔</i>Para comer aqui</span><span><i>🛍️</i>Para levar</span></div>
+                    </div>
+                  </div>
+                  <div class="device device-phone phone-front" data-parallax="1.25">
+                    <div class="kiosk kiosk-menu" aria-hidden="true">
+                      <div class="kiosk-cover"></div>
+                      <b>Smash &amp; Co.</b><small>Hambúrgueres na brasa</small>
+                      <em>● Aberto</em>
+                      <div class="kiosk-chips"><span class="on">Combos</span><span>Lanches</span><span>Fritas</span><span>Bebidas</span></div>
+                      <ul>
+                        <li><div><b>Combo Smash Duplo</b><span>Dois smash, cheddar, batata e bebida</span><strong>R$ 36,90</strong></div><i></i></li>
+                        <li><div><b>Cheddar Melt</b><span>Pão brioche, blend 160 g, cheddar</span><strong>R$ 29,50</strong></div><i></i></li>
+                        <li><div><b>Crispy Chicken</b><span>Frango empanado, salada, molho</span><strong>R$ 27,00</strong></div><i></i></li>
+                      </ul>
+                      <div class="kiosk-cart"><span>2 itens · R$ 66,40</span><b>Ver sacola</b></div>
+                    </div>
+                  </div>
+                  <figcaption class="mono case-note">Interface recriada com marca fictícia neutra.</figcaption>
+                </figure>
+              </article>
+            </div>
+
+            <div class="more">
+              <p class="mono more-label">Outros projetos</p>
+              <ul class="more-list">
+                <li class="more-row" data-preview="shop">
+                  <span class="mono more-i">04</span><span class="more-name">Casa do Velinho</span>
+                  <span class="more-meta">E-commerce de decoração natalina</span><span class="mono more-stack">React · Tailwind · Mercado Pago</span>
+                </li>
+                <li class="more-row" data-preview="api">
+                  <span class="mono more-i">05</span><span class="more-name">Loja de roupas</span>
+                  <span class="more-meta">API REST de e-commerce com painel admin</span><span class="mono more-stack">Node · Prisma · PostgreSQL · JWT</span>
+                </li>
+                <li class="more-row" data-preview="barber">
+                  <span class="mono more-i">06</span><span class="more-name">Barbearia</span>
+                  <span class="more-meta">Agendamentos e gestão de horários · em desenvolvimento</span><span class="mono more-stack">React · Node</span>
+                </li>
+                <li class="more-row" data-preview="landing">
+                  <span class="mono more-i">07</span><span class="more-name">Landing pages</span>
+                  <span class="more-meta">Páginas de conversão sob medida, como esta</span><span class="mono more-stack">Three.js · GSAP</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="preview" aria-hidden="true">
+              <div class="preview-card" data-for="shop"><img src="/portfolio/shop-catalog.png" alt="" loading="lazy" /></div>
+              <div class="preview-card preview-code" data-for="api">
+                <pre><span>POST</span> /api/auth/login
+<span>GET </span> /api/produtos?tamanho=M&amp;cor=Preto
+<span>POST</span> /api/carrinho/adicionar
+<span>POST</span> /api/pedidos
+<span>GET </span> /api/pedidos/admin/todos  <i>admin</i></pre>
+              </div>
+              <div class="preview-card preview-barber" data-for="barber">
+                <b>Agenda de hoje</b>
+                <ul><li><span>09:00</span>Corte + barba</li><li class="on"><span>10:30</span>Degradê</li><li><span>13:00</span>Corte infantil</li><li><span>15:30</span>Barba</li></ul>
+              </div>
+              <div class="preview-card preview-landing" data-for="landing">
+                <svg viewBox="0 0 30 26" fill="none" aria-hidden="true"><g stroke="#c4b5fd" stroke-width=".6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.2 14.8 24.5 28.5 1.1M1 1.2l6.3 2.8 7.5 13 7.2-12.8 6.5-3.1M22 4.2 14.8 24.5M10.1 1.1h9.3l-4.6 8.1z" /></g><g fill="#f3e8ff"><circle cx="1" cy="1.2" r="1" /><circle cx="22" cy="4.2" r="1" /><circle cx="14.8" cy="24.5" r="1.1" /></g></svg>
+                <span class="mono">Você está em uma.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Remaining middle sections (serviços, processo, contato/briefing) come in the next steps. -->
+          <section class="svcs" id="servicos" aria-labelledby="svcs-title">
+            <header class="work-head svcs-head">
+              <p class="mono work-label" data-reveal>(03) — Serviços</p>
+              <h2 class="work-title" id="svcs-title">
+                <span class="line"><span class="line-inner">O que a gente</span></span>
+                <span class="line"><span class="line-inner"><em>constrói.</em></span></span>
+              </h2>
+              <div class="work-intro" data-reveal>
+                <p>Do site que traz o cliente ao sistema que organiza a operação. Cada projeto começa do zero, com código próprio e pensado para o seu negócio, não adaptado de um template.</p>
+                <p class="mono work-count"><b>05</b> frentes de projeto · <b>02</b> serviços contínuos</p>
+              </div>
+            </header>
+
+            <!-- horizontal track: each service shows a live mini-interface instead of describing it -->
+            <div class="svc-pin">
+              <div class="svc-track">
+                <!-- 01 · Sites -->
+                <article class="svc" aria-labelledby="svc-1">
+                  <div class="svc-info">
+                    <p class="svc-index" aria-hidden="true">01</p>
+                    <p class="mono svc-cat">Sites · Landing pages</p>
+                    <h3 class="svc-title" id="svc-1">Sites</h3>
+                    <p class="svc-text">Rápidos, bonitos e feitos para transformar visitas em contatos, no celular e no computador.</p>
+                    <ul class="svc-list">
+                      <li>Landing pages</li><li>Sites institucionais</li><li>SEO técnico</li><li>Painel para editar</li><li>Responsivo de verdade</li><li>Integração com WhatsApp</li>
+                    </ul>
+                    <p class="mono svc-fit"><span>Ideal para</span> clínicas, escritórios, restaurantes, profissionais liberais</p>
+                    <a class="btn btn-ghost svc-cta" href="#contato" data-whatsapp="Olá! Quero um orçamento de site." data-magnetic>
+                      <span class="btn-label">Orçar um site <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></span>
+                    </a>
+                  </div>
+                  <figure class="svc-stage" aria-hidden="true">
+                    <div class="demo demo-site" data-demo="site">
+                      <div class="ds-frame">
+                        <div class="browser-bar"><i></i><i></i><i></i><span>seunegocio.com.br</span></div>
+                        <div class="ds-page">
+                          <div class="ds-nav"><b class="ds-logo"></b><i></i><i></i><i></i><u class="ds-navbtn"></u></div>
+                          <div class="ds-hero">
+                            <div class="ds-copy">
+                              <p class="ds-kicker"></p>
+                              <p class="ds-h">Seu negócio,</p>
+                              <p class="ds-h">no topo do <em>Google.</em></p>
+                              <p class="ds-p"></p><p class="ds-p ds-p2"></p>
+                              <div class="ds-btns"><u class="ds-btn"></u><u class="ds-btn ds-btn-ghost"></u></div>
+                            </div>
+                            <div class="ds-img"></div>
+                          </div>
+                          <div class="ds-cards"><div class="ds-card"></div><div class="ds-card"></div><div class="ds-card"></div></div>
+                        </div>
+                      </div>
+                      <span class="ds-width mono">1440px</span>
+                      <svg class="demo-cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#0a0a0f" stroke-width="1.4" stroke-linejoin="round" /></svg>
+                    </div>
+                  </figure>
+                </article>
+
+                <!-- 02 · E-commerce -->
+                <article class="svc" aria-labelledby="svc-2">
+                  <div class="svc-info">
+                    <p class="svc-index" aria-hidden="true">02</p>
+                    <p class="mono svc-cat">Lojas online</p>
+                    <h3 class="svc-title" id="svc-2">E-commerce</h3>
+                    <p class="svc-text">Catálogo, carrinho, frete e pagamento integrados, com um painel simples para cuidar de pedidos e estoque.</p>
+                    <ul class="svc-list">
+                      <li>Catálogo e busca</li><li>Carrinho e checkout</li><li>Pix, cartão e boleto</li><li>Cálculo de frete</li><li>Pedidos e estoque</li><li>Cupons e promoções</li>
+                    </ul>
+                    <p class="mono svc-fit"><span>Ideal para</span> lojas de roupa, decoração, alimentos, varejo local</p>
+                    <a class="btn btn-ghost svc-cta" href="#contato" data-whatsapp="Olá! Quero um orçamento de loja online." data-magnetic>
+                      <span class="btn-label">Orçar uma loja <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></span>
+                    </a>
+                  </div>
+                  <figure class="svc-stage" aria-hidden="true">
+                    <div class="demo demo-shop" data-demo="shop">
+                      <div class="dsh-frame">
+                        <div class="browser-bar"><i></i><i></i><i></i><span>sualoja.com.br</span></div>
+                        <div class="dsh-page">
+                          <div class="dsh-head">
+                            <b class="dsh-logo">ORBITA<span>.</span></b>
+                            <span class="dsh-search">Buscar produtos</span>
+                            <span class="dsh-cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 7H6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><circle cx="9" cy="19.5" r="1.4" fill="currentColor" /><circle cx="17" cy="19.5" r="1.4" fill="currentColor" /></svg><em class="dsh-badge">2</em></span>
+                          </div>
+                          <div class="dsh-grid">
+                            <div class="dsh-prod"><div class="dsh-img" style="--h: 268"></div><p>Camiseta Orion</p><b>R$ 89,90</b><u>Adicionar</u></div>
+                            <div class="dsh-prod"><div class="dsh-img" style="--h: 210"></div><p>Tênis Vega</p><b>R$ 349,90</b><u>Adicionar</u></div>
+                            <div class="dsh-prod"><div class="dsh-img" style="--h: 330"></div><p>Mochila Lyra</p><b>R$ 199,90</b><u>Adicionar</u></div>
+                            <div class="dsh-prod"><div class="dsh-img" style="--h: 25"></div><p>Boné Atlas</p><b>R$ 69,90</b><u>Adicionar</u></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="dsh-fly"></div>
+                      <div class="dsh-toast">
+                        <i><svg viewBox="0 0 14 14"><path d="M3 7.5 6 10l5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></i>
+                        <p><b>Pedido <span class="dsh-order">#1043</span> confirmado</b><span>Pix aprovado · R$ 349,90</span></p>
+                      </div>
+                      <svg class="demo-cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#0a0a0f" stroke-width="1.4" stroke-linejoin="round" /></svg>
+                    </div>
+                  </figure>
+                </article>
+
+                <!-- 03 · Sistemas -->
+                <article class="svc" aria-labelledby="svc-3">
+                  <div class="svc-info">
+                    <p class="svc-index" aria-hidden="true">03</p>
+                    <p class="mono svc-cat">Sistemas web</p>
+                    <h3 class="svc-title" id="svc-3">Sistemas</h3>
+                    <p class="svc-text">CRMs, painéis, ERPs e portais que organizam a operação e mostram, em tempo real, os números que importam.</p>
+                    <ul class="svc-list">
+                      <li>CRMs e funis de venda</li><li>Dashboards e relatórios</li><li>Acesso por perfil</li><li>Integrações com APIs</li><li>Cadastros e fluxos</li><li>Exportação de dados</li>
+                    </ul>
+                    <p class="mono svc-fit"><span>Ideal para</span> imobiliárias, consórcios, distribuidoras, escritórios</p>
+                    <a class="btn btn-ghost svc-cta" href="#contato" data-whatsapp="Olá! Quero um orçamento de sistema." data-magnetic>
+                      <span class="btn-label">Orçar um sistema <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></span>
+                    </a>
+                  </div>
+                  <figure class="svc-stage" aria-hidden="true">
+                    <div class="demo demo-dash" data-demo="dash">
+                      <aside class="dd-side"><b></b><i class="on"></i><i></i><i></i><i></i><i></i></aside>
+                      <div class="dd-main">
+                        <div class="dd-top"><p>Visão geral <span>· dezembro</span></p><span class="dd-live"><i></i>ao vivo</span></div>
+                        <div class="dd-kpis">
+                          <div class="dd-kpi"><span>Receita do mês</span><b data-to="182430" data-prefix="R$ ">R$ 0</b><em>+18,2%</em></div>
+                          <div class="dd-kpi"><span>Novos clientes</span><b data-to="348">0</b><em>+9,6%</em></div>
+                          <div class="dd-kpi"><span>Ticket médio</span><b data-to="524" data-prefix="R$ ">R$ 0</b><em>+4,1%</em></div>
+                        </div>
+                        <div class="dd-charts">
+                          <div class="dd-bars"><i style="--v:.42"></i><i style="--v:.55"></i><i style="--v:.48"></i><i style="--v:.66"></i><i style="--v:.58"></i><i style="--v:.74"></i><i style="--v:.69"></i><i style="--v:.81"></i><i style="--v:.77"></i><i style="--v:.9"></i><i style="--v:.86"></i><i style="--v:1"></i></div>
+                          <svg class="dd-line" viewBox="0 0 200 100" preserveAspectRatio="none">
+                            <path class="dd-area" d="M0 82 L20 74 L40 78 L60 60 L80 64 L100 46 L120 50 L140 34 L160 38 L180 20 L200 14 L200 100 L0 100 Z" />
+                            <path class="dd-stroke" d="M0 82 L20 74 L40 78 L60 60 L80 64 L100 46 L120 50 L140 34 L160 38 L180 20 L200 14" />
+                          </svg>
+                        </div>
+                        <div class="dd-table">
+                          <div class="dd-row"><span>Ana Ribeiro</span><span>R$ 1.240</span><em class="ok">Pago</em></div>
+                          <div class="dd-row"><span>Grupo Norte</span><span>R$ 8.900</span><em class="wait">Em análise</em></div>
+                          <div class="dd-row"><span>Carlos Mota</span><span>R$ 640</span><em class="ok">Pago</em></div>
+                          <div class="dd-row"><span>Studio Lume</span><span>R$ 2.310</span><em class="pend">Pendente</em></div>
+                        </div>
+                      </div>
+                    </div>
+                  </figure>
+                </article>
+
+                <!-- 04 · Apps -->
+                <article class="svc" aria-labelledby="svc-4">
+                  <div class="svc-info">
+                    <p class="svc-index" aria-hidden="true">04</p>
+                    <p class="mono svc-cat">Android · iOS · PWA</p>
+                    <h3 class="svc-title" id="svc-4">Apps</h3>
+                    <p class="svc-text">Aplicativos com login, notificações, pagamento e rastreio em tempo real, para estar no bolso do seu cliente.</p>
+                    <ul class="svc-list">
+                      <li>Apps Android e iOS</li><li>PWA instalável</li><li>Notificações push</li><li>Mapas e geolocalização</li><li>Pagamento no app</li><li>Agendamentos</li>
+                    </ul>
+                    <p class="mono svc-fit"><span>Ideal para</span> delivery, academias, salões, serviços com agenda</p>
+                    <a class="btn btn-ghost svc-cta" href="#contato" data-whatsapp="Olá! Quero um orçamento de aplicativo." data-magnetic>
+                      <span class="btn-label">Orçar um app <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></span>
+                    </a>
+                  </div>
+                  <figure class="svc-stage" aria-hidden="true">
+                    <div class="demo demo-app" data-demo="app">
+                      <div class="da-phone">
+                        <div class="da-screen">
+                          <div class="da-head"><p>Seu pedido</p><span>#2087</span></div>
+                          <svg class="da-map" viewBox="0 0 200 150">
+                            <g class="da-streets"><path d="M0 30h200M0 78h200M0 122h200M38 0v150M96 0v150M152 0v150M0 140 200 10" /></g>
+                            <path class="da-route-bg" d="M24 128 C60 128 60 78 96 78 S140 30 176 26" />
+                            <path class="da-route" d="M24 128 C60 128 60 78 96 78 S140 30 176 26" />
+                            <circle class="da-home" cx="176" cy="26" r="5" />
+                            <circle class="da-store" cx="24" cy="128" r="4" />
+                            <g class="da-rider"><circle r="7" /><circle r="3" /></g>
+                          </svg>
+                          <div class="da-eta"><span>Chega em</span><b><span class="da-min">18</span> min</b></div>
+                          <ol class="da-steps">
+                            <li>Pedido confirmado</li><li>Em preparo</li><li>Saiu para entrega</li><li>Entregue</li>
+                          </ol>
+                        </div>
+                      </div>
+                      <div class="da-push">
+                        <i><svg viewBox="0 0 24 24"><path d="M6 17h12l-1.5-2V11a4.5 4.5 0 0 0-9 0v4L6 17Zm4 2a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg></i>
+                        <p><b>Seu pedido saiu para entrega</b><span>Acompanhe o entregador em tempo real</span></p>
+                      </div>
+                    </div>
+                  </figure>
+                </article>
+
+                <!-- 05 · Automações -->
+                <article class="svc" aria-labelledby="svc-5">
+                  <div class="svc-info">
+                    <p class="svc-index" aria-hidden="true">05</p>
+                    <p class="mono svc-cat">Integrações · Robôs</p>
+                    <h3 class="svc-title" id="svc-5">Automações</h3>
+                    <p class="svc-text">Tarefas repetitivas rodando sozinhas, 24 horas por dia: sistemas conversando entre si, mensagens, planilhas e notas.</p>
+                    <ul class="svc-list">
+                      <li>Integração entre sistemas</li><li>Mensagens automáticas</li><li>Robôs de coleta de dados</li><li>Relatórios agendados</li><li>Chatbots</li><li>Emissão de documentos</li>
+                    </ul>
+                    <p class="mono svc-fit"><span>Ideal para</span> qualquer operação com tarefa manual repetida</p>
+                    <a class="btn btn-ghost svc-cta" href="#contato" data-whatsapp="Olá! Quero automatizar um processo." data-magnetic>
+                      <span class="btn-label">Automatizar um processo <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></span>
+                    </a>
+                  </div>
+                  <figure class="svc-stage" aria-hidden="true">
+                    <div class="demo demo-flow" data-demo="flow">
+                      <div class="df-board">
+                        <svg class="df-wires" viewBox="0 0 600 340">
+                          <path id="df-w1" d="M138 170 C190 170 185 170 237 170" />
+                          <path id="df-w2" d="M363 170 C413 170 412 70 462 70" />
+                          <path id="df-w3" d="M363 170 C413 170 412 170 462 170" />
+                          <path id="df-w4" d="M363 170 C413 170 412 270 462 270" />
+                          <circle class="df-pulse" r="5" /><circle class="df-pulse" r="5" /><circle class="df-pulse" r="5" /><circle class="df-pulse" r="5" />
+                        </svg>
+                        <div class="df-node" style="--x: 12.5%; --y: 50%"><i><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><p><b>Novo pedido</b><span>formulário do site</span></p></div>
+                        <div class="df-node" style="--x: 50%; --y: 50%"><i><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></i><p><b>Salvar no CRM</b><span>cliente + pedido</span></p></div>
+                        <div class="df-node" style="--x: 87.5%; --y: 20.6%"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><p><b>WhatsApp</b><span>confirmação</span></p></div>
+                        <div class="df-node" style="--x: 87.5%; --y: 50%"><i><svg viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6zM14 2v5h5M9 12h7M9 16h7"/></svg></i><p><b>Nota fiscal</b><span>emitida</span></p></div>
+                        <div class="df-node" style="--x: 87.5%; --y: 79.4%"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></i><p><b>Planilha</b><span>atualizada</span></p></div>
+                      </div>
+                      <div class="df-log mono">
+                        <p><span>09:41:02</span> pedido <b class="df-n">#1043</b> recebido</p>
+                        <p><span>09:41:02</span> cliente salvo no CRM</p>
+                        <p><span>09:41:03</span> WhatsApp enviado · NF-e emitida</p>
+                        <p><span>09:41:03</span> planilha de vendas atualizada</p>
+                      </div>
+                    </div>
+                  </figure>
+                </article>
+              </div>
+
+              <div class="svc-hud mono" aria-hidden="true">
+                <span class="svc-count"><b>01</b> / 05</span>
+                <div class="svc-dots"><span class="svc-dots-fill"></span><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="svc-note">Demonstrações ilustrativas · dados fictícios</span>
+              </div>
+            </div>
+
+            <!-- ongoing services: what happens before and after the build -->
+            <div class="svc-more">
+              <p class="mono more-label">E seguimos juntos</p>
+              <div class="svc-duo">
+                <article class="duo">
+                  <svg class="duo-art duo-graph" viewBox="0 0 160 90" aria-hidden="true">
+                    <path d="M12 70 L48 34 L86 52 L122 18 L150 40 M48 34 L62 78 L86 52 M122 18 L118 70 L150 40" />
+                    <g><circle cx="12" cy="70" r="3" /><circle cx="48" cy="34" r="3.5" /><circle cx="86" cy="52" r="3" /><circle cx="122" cy="18" r="4" /><circle cx="150" cy="40" r="3" /><circle cx="62" cy="78" r="2.5" /><circle cx="118" cy="70" r="2.5" /></g>
+                  </svg>
+                  <p class="mono duo-cat">Antes do código</p>
+                  <h3 class="duo-title">Consultoria</h3>
+                  <p class="duo-text">Diagnóstico do processo, escolha da tecnologia, arquitetura e uma estimativa realista. Você decide com clareza antes de investir.</p>
+                  <ul class="svc-list"><li>Diagnóstico de processos</li><li>Arquitetura e stack</li><li>Auditoria de sistemas</li><li>Planejamento de MVP</li></ul>
+                </article>
+                <article class="duo">
+                  <svg class="duo-art duo-pulse" viewBox="0 0 160 90" aria-hidden="true">
+                    <path class="duo-pulse-bg" d="M0 50 H52 L60 50 L68 22 L78 74 L88 36 L94 50 H160" />
+                    <path class="duo-pulse-line" pathLength="1" d="M0 50 H52 L60 50 L68 22 L78 74 L88 36 L94 50 H160" />
+                  </svg>
+                  <p class="mono duo-cat">Depois da entrega <span class="pill pill-live">Operacional</span></p>
+                  <h3 class="duo-title">Manutenção e suporte</h3>
+                  <p class="duo-text">Hospedagem, backups, monitoramento, correções e evolução contínua. O software não para no dia do lançamento, e a gente também não.</p>
+                  <ul class="svc-list"><li>Hospedagem e domínio</li><li>Backups e monitoramento</li><li>Correções e atualizações</li><li>Novas funcionalidades</li></ul>
+                </article>
+              </div>
+            </div>
+
+            <!-- who it is for: two marquees that speed up with the scroll -->
+            <div class="segs" aria-label="Segmentos atendidos">
+              <p class="mono more-label segs-label">Para quem a gente constrói</p>
+              <div class="seg-row" data-dir="-1"><div class="seg-track">
+                <span>Restaurantes e delivery</span><span>Clínicas e consultórios</span><span>Lojas e varejo</span><span>Barbearias e salões</span><span>Imobiliárias</span><span>Academias</span>
+              </div></div>
+              <div class="seg-row seg-row-outline" data-dir="1"><div class="seg-track">
+                <span>Escritórios e contabilidades</span><span>Consórcios e financeiras</span><span>Escolas e cursos</span><span>Distribuidoras</span><span>Prestadores de serviço</span><span>Startups</span>
+              </div></div>
+            </div>
+          </section>
+
+          <section class="next-placeholder">
+            <p class="mono">(04–05) Processo · Contato — próximas etapas</p>
+            <span id="processo" class="anchor"></span><span id="contato" class="anchor"></span>
           </section>
         </main>
 
