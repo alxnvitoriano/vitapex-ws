@@ -89,7 +89,10 @@ export function createStage(canvas: HTMLCanvasElement, opts: { coarse: boolean }
     pointer.smooth.lerp(pointer.ndc, 0.05)
     // scrolling down = camera sinking, so the z=0 mark moves up exactly with the page while deeper
     // dust drifts slower (free parallax). One viewport of scroll = 2*halfH world units at z=0.
-    const sink = (exit * (1 - r) + footerScroll) * 2 * halfH
+    // The exit starts 1:1 with the page and ends 1.6 viewports up, so the apex ring's glow
+    // never bleeds over the top edge while the sections below are on screen.
+    const away = exit + 0.6 * exit * exit
+    const sink = (away * (1 - r) + footerScroll) * 2 * halfH
     camera.position.set(pointer.smooth.x * baseZ * 0.03, pointer.smooth.y * baseZ * 0.02 - sink, baseZ * (1.08 - 0.08 * settled))
     camera.lookAt(0, -sink, 0)
     // the assembled mark rises to the upper third, leaving room for the wordmark

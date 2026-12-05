@@ -464,7 +464,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 04 app: push notification, rider follows the route, steps light up */
 .demo-app { aspect-ratio: 16 / 11; display: grid; place-items: center; }
-.da-phone { height: 100%; aspect-ratio: 390 / 844; padding: calc(var(--u) * 0.9); border-radius: calc(var(--u) * 4.6); background: #0d0b12; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 90px -20px rgba(0, 0, 0, 0.95), 0 0 100px -30px #a855f7; }
+.da-phone { height: calc(var(--u) * 68); aspect-ratio: 390 / 844; padding: calc(var(--u) * 0.9); border-radius: calc(var(--u) * 4.6); background: #0d0b12; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 90px -20px rgba(0, 0, 0, 0.95), 0 0 100px -30px #a855f7; }
 .da-screen { height: 100%; overflow: hidden; display: flex; flex-direction: column; border-radius: calc(var(--u) * 3.8); background: #f7f5fc; color: #14101f; }
 .da-head { display: flex; align-items: baseline; justify-content: space-between; padding: calc(var(--u) * 3.6) calc(var(--u) * 2.4) calc(var(--u) * 1.4); }
 .da-head p { font-family: var(--f-display); font-weight: 600; font-size: calc(var(--u) * 2.2); letter-spacing: -0.03em; }
@@ -578,6 +578,9 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 520px) {
   .svc-list { grid-template-columns: 1fr; }
   .demo-site, .demo-shop, .demo-dash { aspect-ratio: 4 / 3.4; }
+  .demo-app { aspect-ratio: auto; padding-top: calc(var(--u) * 6); }
+  .da-phone { height: calc(var(--u) * 118); }
+  .da-push { top: 0; right: 0; width: calc(var(--u) * 70); }
 }
 
 /* ---------- footer: "o último ponto" ------------------------------------------ */

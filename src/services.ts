@@ -121,7 +121,7 @@ function dashDemo(box: HTMLElement): Demo {
     .fromTo(q('.dd-line'), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'power2.inOut' }, '<0.1')
     .fromTo(q('.dd-row'), { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, stagger: 0.1, duration: 0.6 }, '<0.4')
     .addLabel('still')
-    .to(blocks, { autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, '+=2.6')
+    .to(blocks, { autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, '+=3.6')
 }
 
 /* ---- 04 app: push notification, the rider follows the route, steps light up ---- */
@@ -148,9 +148,9 @@ function appDemo(box: HTMLElement): Demo {
     .call(() => { setStep(1); ride(0) })
     .set(rider, { motionPath: { ...mp, end: 0 } })
     .call(() => setStep(2), undefined, '+=0.9')
-    .addLabel('still')
     .fromTo(push, { autoAlpha: 0, y: -30, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.8 }, '+=0.7')
     .call(() => setStep(3), undefined, '<')
+    .addLabel('still')
     .to(rider, {
       motionPath: mp, duration: 3.4, ease: 'power1.inOut',
       onUpdate() { ride(this.progress()) },
@@ -245,7 +245,7 @@ function track(root: HTMLElement, demos: (Demo | undefined)[]) {
       trigger: pin, start: 'top 60%', endTrigger: root.querySelector('.svc-more') ?? pin, end: 'top 30%',
       onToggle: (self) => {
         visible = self.isActive
-        if (visible) demos[current]?.play()
+        if (visible) demos[current]?.restart()
         else demos[current]?.pause()
       },
     })
@@ -265,7 +265,7 @@ function track(root: HTMLElement, demos: (Demo | undefined)[]) {
     panels.forEach((p, i) => {
       ScrollTrigger.create({
         trigger: p.querySelector('.svc-stage'), start: 'top 85%', end: 'bottom 10%',
-        onToggle: (self) => { if (self.isActive) demos[i]?.play(); else demos[i]?.pause() },
+        onToggle: (self) => { if (self.isActive) demos[i]?.restart(); else demos[i]?.pause() },
       })
       gsap.from(p.querySelectorAll('.svc-info > *'), {
         autoAlpha: 0, y: 30, stagger: 0.05, duration: 1, ease: 'expo.out',
@@ -331,10 +331,12 @@ export function initServices(reduced: boolean) {
   const demos = buildDemos(root)
   if (import.meta.env.DEV) Object.assign(window, { __svcDemos: demos })
 
+  // every demo rests on its composed frame until it comes to the front (never a blank screen)
+  demos.forEach((d) => d?.seek('still', false))
+
   if (reduced) {
-    // no pin, no loops: every demo rests on its finished frame
+    // no pin, no loops
     root.classList.add('is-static')
-    demos.forEach((d) => d?.seek('still'))
     return
   }
 
